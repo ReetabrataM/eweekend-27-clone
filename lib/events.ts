@@ -48,3 +48,12 @@ export const events: EventInfo[] = [
     card: "/art/card-databinge.webp",
   },
 ];
+
+
+export const eventMeta: Record<string, { teamSize: string; prelim: string }> = {
+  pitchgenix: { teamSize: "1–4 members", prelim: "30-question MCQ prelim" },
+  technokraft: { teamSize: "2–4 members", prelim: "30-question MCQ qualifier" },
+  "corporate-devs": { teamSize: "2–4 members", prelim: "30-question MCQ prelim" },
+  "data-binge": { teamSize: "1–3 members", prelim: "30-question MCQ prelim" },
+};
+export function eventBySlug(slug: string) { return events.find(e => e.slug === slug); }

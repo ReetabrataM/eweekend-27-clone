@@ -85,7 +85,7 @@ export default function Deck() {
       <div className="caption" aria-live="polite" key={current.slug}>
         <h3>{current.name}</h3>
         <p>{current.description}</p>
-        <button className="text-button" onClick={() => dialog.current?.showModal()}>View schedule</button>
+        <span className="btn-row" style={{justifyContent:"center"}}><button className="text-button" onClick={() => dialog.current?.showModal()}>View schedule</button><Link className="seal seal-small" href={`/events/${current.slug}`} style={{textDecoration:"none"}}><span className="seal-fill"/><span className="seal-label">Open event page</span></Link></span>
       </div>
 
       <div className="controls" aria-label="Events auto-advance every 4.5 seconds">
@@ -109,7 +109,7 @@ export default function Deck() {
               ))}
             </dl>
             <div className="sheet-actions">
-              <Link className="seal seal-small" href="/register"><span className="seal-fill" /><span className="seal-label">Register</span></Link>
+              <Link className="seal seal-small" href={`/events/${current.slug}`}><span className="seal-fill" /><span className="seal-label">View event & register</span></Link>
               <button className="text-button" onClick={() => dialog.current?.close()}>Close</button>
             </div>
           </div>

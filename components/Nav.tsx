@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { createClient } from "@/lib/supabase/client";
 
 const links = [
   ["/", "Home"],
@@ -17,6 +18,14 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   const [scrolled, setScrolled] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return;
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setSignedIn(Boolean(session?.user)));
+    return () => sub.subscription.unsubscribe();
+  }, []);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     on();
@@ -38,7 +47,7 @@ export default function Nav() {
             <span data-text={label}>{label}</span>
           </Link>
         ))}
-        <Link className="outline-link" href="/register">Register</Link>
+        {signedIn ? <Link className="outline-link" href="/dashboard">My dashboard</Link> : <Link className="outline-link" href="/register">Register</Link>}
       </nav>
     </header>
   );
