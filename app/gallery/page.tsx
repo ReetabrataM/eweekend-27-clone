@@ -1,0 +1,11 @@
+import Gallery from "@/components/Gallery";
+
+export const metadata = { title: "Gallery" };
+
+export default function Page() {
+  return (
+    <main className="solo">
+      <Gallery />
+    </main>
+  );
+}
