@@ -38,7 +38,7 @@ export default function Hero() {
           <Logo />
         </h1>
         <div className="hero-after">
-          <p className="hero-sub">JU Entrepreneurship Weekend &rsquo;27</p>
+          <p className="hero-sub">E-Weekend 2026: a celebration of ideas, ambition and entrepreneurship.</p>
           <p className="hero-date">Dates: TBD</p>
           <SealButton href="/register">Register now</SealButton>
         </div>

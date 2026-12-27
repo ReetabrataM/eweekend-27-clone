@@ -11,7 +11,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import LoadingScreen from "@/components/LoadingScreen";
 
 export const metadata: Metadata = {
-  title: { default: "E-Weekend '27 | JU Entrepreneurship Cell", template: "%s | E-Weekend '27" },
+  title: { default: "E-Weekend '26 | JU Entrepreneurship Cell", template: "%s | E-Weekend '26" },
   description: "Jadavpur University's Entrepreneurship Weekend: PitchGenix, Technokraft, Corporate Devs and Data Binge.",
 };
 

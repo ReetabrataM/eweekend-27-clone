@@ -1,4 +1,4 @@
-# E-Weekend '27
+# E-Weekend '26
 
 Website for JU Entrepreneurship Weekend. Next.js 16, Supabase (hosted, no Docker), GSAP ScrollTrigger, Lenis and three.js.
 
@@ -192,4 +192,3 @@ Then log out and back in, and open /admin (or Admin -> Users to change roles and
 ## To confirm before launch
 
 Contacts, exact schedule/venue, and the freshers only note come from last year's brochure. Add the 30 prelim questions per event, remove or change any test/demo accounts, and set production redirect URLs.
-

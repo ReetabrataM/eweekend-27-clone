@@ -1,4 +1,4 @@
--- E-Weekend '27: profiles (RBAC), teams, registrations, MCQ prelims
+-- E-Weekend '26: profiles (RBAC), teams, registrations, MCQ prelims
 -- Events: pitchgenix, technokraft, corporate-devs, data-binge
 
 create extension if not exists pgcrypto;

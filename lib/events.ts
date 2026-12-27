@@ -6,7 +6,7 @@ export type EventInfo = {
   card: string;
 };
 
-// Schedule and venue are intentionally "TBD" until E-Weekend '27 is finalised.
+// Schedule and venue are intentionally "TBD" until E-Weekend '26 is finalised.
 export const schedule = [
   ["Prelims", "TBD"],
   ["Finals", "TBD"],

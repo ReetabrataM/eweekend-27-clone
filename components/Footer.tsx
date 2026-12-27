@@ -76,7 +76,7 @@ export default function Footer() {
       <div className="footer-body">
         <div className="footer-intro">
           <h2>See you on campus</h2>
-          <p>E-Weekend &rsquo;27 is run by the Jadavpur University Entrepreneurship Cell. Dates: TBD.</p>
+          <p>E-Weekend 2026 is run by the Jadavpur University Entrepreneurship Cell. Dates: TBD.</p>
         </div>
         <nav aria-label="Footer">
           {links.map(([href, label]) => (
