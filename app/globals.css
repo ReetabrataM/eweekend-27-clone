@@ -160,18 +160,18 @@ dd { color: var(--blush); font-weight: 700; }
 .soon-panel { display: grid; gap: 18px; justify-items: center; text-align: center; max-width: 560px; padding: 56px 34px; background: #1a0d2ee6; clip-path: var(--notch); }
 .soon-logo { max-width: 300px; }
 .soon h1 { font-size: clamp(2.6rem, 8vw, 5rem); }
-/* Event hero: card art left, content right — no empty space */
+/* Event hero: card art left, content right */
 .event-hero { display:grid; grid-template-columns:minmax(240px,360px) 1fr; gap:32px; align-items:start; }
 .event-hero-art { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:14px; box-shadow:0 24px 50px #0c0418b3; display:block; }
 .event-hero-body { display:grid; gap:18px; min-width:0; align-content:start; }
 @media (max-width:760px){ .event-hero{grid-template-columns:1fr;} .event-hero-art{max-width:340px;} }
-/* Events deck — simple full portrait cards (no flip transforms) */
+/* Events deck: simple full portrait cards */
 .event-deck { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:28px; }
 .event-deck-card { display:grid; gap:16px; text-decoration:none; }
 .event-deck-img { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:14px; box-shadow:0 24px 50px #0c0418b3; display:block; background:var(--plum); }
 .event-deck-meta { display:grid; gap:8px; justify-items:start; }
 .event-deck-meta strong { font-family:var(--head); font-size:1.35rem; }
-/* Events deck — full portrait cards like the home carousel */
+/* Events deck: full portrait cards like the home carousel */
 .event-deck { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:28px; }
 .event-deck-card { display:grid; gap:16px; text-decoration:none; perspective:1200px; }
 .event-deck-card .flipper { aspect-ratio:2/3; }
@@ -311,3 +311,13 @@ textarea { min-height:84px; resize:vertical; }
   .gate-world, .ridge { display: none; }
   .story { position: static; width: min(560px, 100%); }
 }
+
+/* Team dialog */
+.team-open{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 2px}
+.team-open:hover strong{text-decoration:underline}
+.team-open-hint{display:block;font-size:.9rem;color:var(--lilac)}
+.team-dialog-backdrop{position:fixed;inset:0;z-index:999;background:#1a0d2ee6;display:grid;place-items:center;padding:20px}
+.team-dialog{background:var(--plum);border:2px solid var(--violet);padding:22px;width:min(480px,100%);max-height:85vh;overflow:auto}
+.team-dialog-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:12px}
+.team-dialog-list{display:grid;gap:10px}
+.team-dialog-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}

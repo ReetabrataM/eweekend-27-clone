@@ -42,7 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
     </section>
 
     <section className="panel"><h2>Bulk import (30 at a time)</h2>
-      <p className="muted">Separate questions with a blank line. Students never see the answer key.</p>
+      <p className="muted">Separate questions with a blank line.</p>
       <pre style={{whiteSpace:"pre-wrap",background:"#1a0d2e",padding:12}}>{`Q: What does ROI stand for?\nA) Return on Investment\nB) Rate of Interest\nC) Revenue of Income\nD) Return on Inventory\nAnswer: A`}</pre>
       <form action={async (fd: FormData)=>{ "use server"; await bulkImportQuestions(String(fd.get("event_slug")), String(fd.get("text")||"")); }} className="auth-form">
         <label className="field">Event<select name="event_slug">{events.map(e=><option key={e.slug} value={e.slug}>{e.name}</option>)}</select></label>

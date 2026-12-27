@@ -38,3 +38,21 @@ If the plugin needs a restart to load, restart Freecode, then say "continue with
 ## Database (already pushed to hosted project)
 Migration: supabase/migrations/20261227000000_eweekend_core.sql
 Tables: profiles, teams, team_members, questions, quiz_attempts (+ student_questions view).
+
+---
+
+Short version. The full step-by-step auth guide is in README.md (Environment variables, Database setup, Auth setup in the Supabase Dashboard, Troubleshooting auth). Read that first if login/register/admin breaks.
+
+Project: bhodagadha@gmail.com's Project (xvezsclcgujsdhufqncb)
+URL: https://xvezsclcgujsdhufqncb.supabase.co
+
+## Auth checklist (the parts people miss)
+
+1. .env.local has NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY. Secret key is server-only, never in chat or git.
+2. Migrations applied: npx supabase db push --yes --remote (10 files in supabase/migrations/).
+3. Dashboard -> Authentication -> URL Configuration: Site URL http://localhost:3000, Redirect URLs include /auth/confirm, /auth/reset, /auth/reset-form, /dashboard, /login (plus production equivalents).
+4. Email provider enabled. Confirm-email ON or OFF both work if redirect URLs are allow-listed.
+5. Promote admin: update public.profiles set role='super_admin' where email='YOUR@EMAIL'; then re-login.
+6. If behaviour looks stale, kill extra Next dev servers, start one fresh npm run dev, hard-refresh (Ctrl+Shift+R).
+
+Hosted project only. No Docker, no storage, no edge functions needed for auth.

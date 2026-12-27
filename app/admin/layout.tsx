@@ -21,7 +21,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return <main className="page-shell"><div className="page-inner">
     <section className="panel"><p className="chip leader">{profile.role === "super_admin" ? "Super admin" : "Admin"}</p>
       <h1 style={{fontSize:"clamp(2rem,5vw,3rem)"}}>Admin dashboard</h1>
-      <p className="muted">Signed in as {profile.full_name || user.email} · RBAC enforced in the database (RLS), not just the UI.</p>
+      <p className="muted">Signed in as {profile.full_name || user.email}.</p>
       <nav className="tabs" aria-label="Admin">{tabs.map(([h,l])=><Link key={h} href={h}>{l}</Link>)}</nav>
     </section>
     {children}

@@ -6,7 +6,7 @@ export default function Page() {
   return (
     <main className="page-shell"><div className="page-inner">
       <h1 style={{fontSize:"clamp(2.4rem,6vw,4.5rem)"}}>Events</h1>
-      <p className="muted">Pick a competition. You can view every event before logging in — to register a team, log in first.</p>
+      <p className="muted">Pick a competition below. You can view events without logging in. Log in to register a team.</p>
       <div className="event-deck">
         {events.map(ev=>(
           <Link key={ev.slug} href={`/events/${ev.slug}`} className="event-deck-card">

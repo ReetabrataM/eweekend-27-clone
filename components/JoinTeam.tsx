@@ -25,12 +25,12 @@ export default function JoinTeam() {
     setBusy(false);
     if (error) { setMsg(error.message); return; }
     const team = Array.isArray(data) ? data[0] : data;
-    setMsg(`You joined "${team?.name}" — welcome to the team!`);
+    setMsg(`You joined ${team?.name}.`);
     setTimeout(()=>{ router.refresh(); }, 800);
   }
   return (
     <section className="panel" id="join"><h2>Join a team with a code</h2>
-      <p className="muted">Got a code from your team leader? Paste it here and you’ll be added instantly (teams hold up to 4 members).</p>
+      <p className="muted">Enter the code your team leader gave you to join. If you are already in a team for this competition, delete or leave that team first.</p>
       <form className="auth-form" onSubmit={onSubmit} style={{gridTemplateColumns:"1fr auto",display:"grid",alignItems:"end"}}>
         <label className="field">Team join code<input name="code" required placeholder="e.g. A1B2C3D4" style={{textTransform:"uppercase"}} /></label>
         <button className="seal seal-small" disabled={busy}><span className="seal-fill"/><span className="seal-label">{busy?"Joining…":"Join team"}</span></button>

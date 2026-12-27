@@ -1,0 +1,3 @@
+-- Delete is idempotent: already-deleted team = success (stale page), existing team you do not lead = error.
+create or replace function public.delete_my_team(tid uuid) returns void language plpgsql security definer set search_path=public as $$ declare v_uid uuid:=auth.uid(); v_leader uuid; begin if v_uid is null then raise exception 'Login required'; end if; select leader_id into v_leader from public.teams where id=tid; if v_leader is null then return; end if; if v_leader <> v_uid then raise exception 'Only the team leader can delete this team'; end if; delete from public.teams where id=tid and leader_id=v_uid; end; $$;
+grant execute on function public.delete_my_team(uuid) to authenticated;
