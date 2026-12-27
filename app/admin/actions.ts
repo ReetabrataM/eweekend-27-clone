@@ -1,6 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -67,14 +68,41 @@ export async function bulkImportQuestions(slug: string, text: string) {
 }
 
 export async function updateUserRole(userId: string, role: string) {
-  const { supabase, role: myRole } = await requireAdmin();
+  const { role: myRole } = await requireAdmin();
   if (myRole !== "super_admin" && role === "super_admin") throw new Error("Only a super admin can grant super admin");
   if (!["student","admin","super_admin"].includes(role)) throw new Error("Bad role");
-  await supabase.from("profiles").update({ role }).eq("id", userId);
+  const admin = await createAdminClient();
+  const { error } = await admin.from("profiles").update({ role }).eq("id", userId);
+  if (error) throw new Error(error.message);
   revalidatePath("/admin"); revalidatePath("/admin/users");
 }
 export async function updateProfile(userId: string, formData: FormData) {
-  const { supabase } = await requireAdmin();
-  await supabase.from("profiles").update({ full_name: String(formData.get("full_name")||""), college: String(formData.get("college")||""), phone: String(formData.get("phone")||"") }).eq("id", userId);
+  await requireAdmin();
+  const admin = await createAdminClient();
+  const { error } = await admin.from("profiles").update({ full_name: String(formData.get("full_name")||""), college: String(formData.get("college")||""), phone: String(formData.get("phone")||"") }).eq("id", userId);
+  if (error) throw new Error(error.message);
   revalidatePath("/admin"); revalidatePath("/admin/users");
+}
+
+export async function updateExamConfig(slug: string, formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const durationMinutes = Number(formData.get("duration_minutes"));
+  if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 240) {
+    throw new Error("Exam duration must be between 1 and 240 minutes.");
+  }
+  const opensRaw = String(formData.get("opens_at") || "").trim();
+  const closesRaw = String(formData.get("closes_at") || "").trim();
+  const opensAt = opensRaw ? new Date(`${opensRaw}:00Z`).toISOString() : null;
+  const closesAt = closesRaw ? new Date(`${closesRaw}:00Z`).toISOString() : null;
+  if (opensAt && closesAt && new Date(closesAt) <= new Date(opensAt)) throw new Error("Closing time must be after opening time.");
+  const { error } = await supabase.from("exam_configs").update({
+    duration_seconds: durationMinutes * 60,
+    opens_at: opensAt,
+    closes_at: closesAt,
+    is_published: formData.get("is_published") === "on",
+    updated_at: new Date().toISOString(),
+  }).eq("event_slug", slug);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/exams");
+  revalidatePath(`/quiz/${slug}`);
 }
