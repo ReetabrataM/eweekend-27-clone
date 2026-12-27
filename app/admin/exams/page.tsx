@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { events } from "@/lib/events";
-import { updateExamConfig } from "@/app/admin/actions";
+import { setExamLive, updateExamConfig } from "@/app/admin/actions";
 
 export const metadata = { title: "Admin · Exam settings" };
 export const instant = false;
@@ -25,7 +25,8 @@ export default async function Page() {
       const config: any = bySlug.get(event.slug);
       if (!config) return <section className="panel" key={event.slug}><h3>{event.name}</h3><p className="muted">Exam configuration row is missing. Reapply the secure individual exams migration.</p></section>;
       return <section className="panel" key={event.slug}>
-        <h2>{event.name}</h2>
+        <div className="admin-exam-heading"><div><p className="eyebrow">PRELIM CONTROL</p><h2>{event.name}</h2></div><span className={`exam-live-badge ${config.is_published ? "live" : "locked"}`}>{config.is_published ? "● LIVE" : "◌ LOCKED"}</span></div>
+        <div className="exam-live-actions"><form action={setExamLive.bind(null, event.slug, true)}><button className="exam-live-button" type="submit" disabled={config.is_published}>Make exam live <span>↗</span></button></form><form action={setExamLive.bind(null, event.slug, false)}><button className="exam-unlive-button" type="submit" disabled={!config.is_published}>Lock prelim <span>×</span></button></form></div>
         <form action={updateExamConfig.bind(null, event.slug)} className="auth-form">
           <label>Duration (minutes)<input name="duration_minutes" type="number" min="1" max="240" required defaultValue={Math.round(config.duration_seconds / 60)} /></label>
           <label>Opens at (UTC, optional)<input name="opens_at" type="datetime-local" defaultValue={toLocal(config.opens_at)} /></label>

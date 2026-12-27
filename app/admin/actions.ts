@@ -106,3 +106,12 @@ export async function updateExamConfig(slug: string, formData: FormData) {
   revalidatePath("/admin/exams");
   revalidatePath(`/quiz/${slug}`);
 }
+
+export async function setExamLive(slug: string, live: boolean) {
+  const { supabase } = await requireAdmin();
+  const { error } = await supabase.from("exam_configs").update({ is_published: live, updated_at: new Date().toISOString() }).eq("event_slug", slug);
+  if (error) throw new Error(error.message);
+  revalidatePath("/admin/exams");
+  revalidatePath("/dashboard");
+  revalidatePath(`/quiz/${slug}`);
+}

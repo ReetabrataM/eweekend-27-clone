@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import TeamRegister from "@/components/TeamRegister";
 import JoinTeam, { CopyCodeButton } from "@/components/JoinTeam";
 import { DeleteTeamButton, LeaveTeamButton } from "@/components/TeamActions";
+import AddMember from "@/components/AddMember";
 
 export async function generateStaticParams() { return events.map(e=>({slug:e.slug})); }
 
@@ -73,6 +74,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ? <span className="chip on">Registration complete</span>
               : <span className="chip" style={{borderColor:"var(--rose)",color:"var(--blush)"}}>Registration incomplete. Add {missingMembers(slug, acceptedMembers.length)} more</span>}</p>
           {isLeader && myTeam.join_code ? <div className="btn-row"><span>Invite your teammates with this code:</span><CopyCodeButton code={myTeam.join_code} /></div> : null}
+          {isLeader ? <div className="event-member-invite"><p className="eyebrow">BUILD YOUR CREW</p><h3>Invite a teammate by name</h3><p className="muted">Search registered participants and send the invitation without leaving this event.</p><AddMember teamId={myTeam.id} eventSlug={slug} maxMembers={meta?.maxMembers} /></div> : null}
           <ul>{acceptedMembers.map((m:any,i:number)=><li key={i}>{m.full_name || "Member"} ({m.role})</li>)}{pendingMembers.map((m:any,i:number)=><li key={"p"+i} className="muted">{m.full_name || "Teammate"} (invited, waiting to accept)</li>)}</ul>
           {attempt?.status === "submitted" ? (
             <p className="auth-msg">Prelim submitted. Score: {attempt.score} / {attempt.total}</p>
@@ -82,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="btn-row"><Link className="seal" href={`/quiz/${slug}`}><span className="seal-fill"/><span className="seal-label">{attempt ? "Continue prelim" : "Start prelim quiz"}</span></Link></div>
           )}
           {isLeader ? <div className="btn-row"><DeleteTeamButton teamId={myTeam.id} teamName={myTeam.name} /></div> : <div className="btn-row"><LeaveTeamButton teamId={myTeam.id} teamName={myTeam.name} /></div>}
-          <p className="muted">Manage teammates from your dashboard.</p>
+          <p className="muted">You can manage this team here or from your dashboard.</p>
         </section>
       ) : (
         <><TeamRegister slug={slug} userId={user.id} /><JoinTeam /></>

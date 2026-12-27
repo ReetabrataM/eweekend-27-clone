@@ -10,7 +10,6 @@ const links = [
   ["/events", "Events"],
   ["/#timeline", "Timeline"],
   ["/#gallery", "Gallery"],
-  ["/dashboard", "Dashboard"],
 ] as const;
 
 export default function Nav() {
@@ -47,7 +46,7 @@ export default function Nav() {
             <span data-text={label}>{label}</span>
           </Link>
         ))}
-        {signedIn ? <Link className="outline-link" href="/dashboard">My dashboard</Link> : <Link className="outline-link" href="/register">Register</Link>}
+        <Link className="nav-portal-link" href={signedIn ? "/dashboard" : "/register"}>{signedIn ? "My dashboard" : "Register now"}<span>↗</span></Link>
       </nav>
     </header>
   );
