@@ -1,7 +1,6 @@
-import ComingSoon from "@/components/ComingSoon";
-
+import { Suspense } from "react";
+import LoginForm from "@/components/auth/LoginForm";
 export const metadata = { title: "Log in" };
-
 export default function Page() {
-  return <ComingSoon title="Log in" text="Accounts are not open yet. Check back when registration starts." />;
+  return <Suspense><LoginForm /></Suspense>;
 }

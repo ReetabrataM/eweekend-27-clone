@@ -48,3 +48,23 @@ export const events: EventInfo[] = [
     card: "/art/card-databinge.webp",
   },
 ];
+
+
+export const eventMeta: Record<string, { teamSize: string; prelim: string; minMembers: number; maxMembers: number }> = {
+  pitchgenix: { teamSize: "1–4 members", prelim: "30-question MCQ prelim", minMembers: 1, maxMembers: 4 },
+  technokraft: { teamSize: "2–4 members", prelim: "30-question MCQ qualifier", minMembers: 2, maxMembers: 4 },
+  "corporate-devs": { teamSize: "2–4 members", prelim: "30-question MCQ prelim", minMembers: 2, maxMembers: 4 },
+  "data-binge": { teamSize: "1–3 members", prelim: "30-question MCQ prelim", minMembers: 1, maxMembers: 3 },
+};
+export function eventBySlug(slug: string) { return events.find(e => e.slug === slug); }
+
+export function teamRule(slug: string) { return eventMeta[slug]; }
+export function registrationStatus(slug: string, memberCount: number): "not_registered" | "incomplete" | "complete" {
+  const r = eventMeta[slug]; if (!r) return "not_registered";
+  if (memberCount <= 0) return "not_registered";
+  return memberCount >= r.minMembers && memberCount <= r.maxMembers ? "complete" : "incomplete";
+}
+export function missingMembers(slug: string, memberCount: number) {
+  const r = eventMeta[slug]; if (!r) return 0;
+  return Math.max(0, r.minMembers - memberCount);
+}

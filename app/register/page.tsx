@@ -1,7 +1,3 @@
-import ComingSoon from "@/components/ComingSoon";
-
+import RegisterForm from "@/components/auth/RegisterForm";
 export const metadata = { title: "Register" };
-
-export default function Page() {
-  return <ComingSoon title="Register" text="Registration is not open yet. Dates will be announced." />;
-}
+export default function Page() { return <RegisterForm />; }
