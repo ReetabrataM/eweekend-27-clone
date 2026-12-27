@@ -28,7 +28,7 @@ export default function Deck() {
   const step = (d: number) => setActive((a) => (a + d + n) % n);
 
   useEffect(() => {
-    const timer = window.setInterval(() => step(1), 4500);
+    const timer = window.setInterval(() => step(1), 2700);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -62,8 +62,8 @@ export default function Deck() {
             <button
               key={ev.slug}
               className={`card pos${pos}${pos === 0 && revealed ? " face-up" : ""}`}
-              tabIndex={pos === 2 ? -1 : 0}
-              aria-hidden={pos === 2}
+              tabIndex={0}
+              aria-hidden={false}
               aria-label={pos === 0 ? `${ev.name}: details` : `Show ${ev.name}`}
               onClick={() => (pos === 0 ? dialog.current?.showModal() : setActive(i))}
               onPointerMove={tilt}
@@ -88,7 +88,7 @@ export default function Deck() {
         <span className="btn-row" style={{justifyContent:"center"}}><button className="text-button" onClick={() => dialog.current?.showModal()}>View schedule</button><Link className="seal seal-small" href={`/events/${current.slug}`} style={{textDecoration:"none"}}><span className="seal-fill"/><span className="seal-label">Open event page</span></Link></span>
       </div>
 
-      <div className="controls" aria-label="Events auto-advance every 4.5 seconds">
+      <div className="controls" aria-label="Events auto-advance every 2.7 seconds">
         <span className="dashes">
           {events.map((ev, i) => (
             <button key={ev.slug} aria-label={ev.name} aria-current={i === active} onClick={() => setActive(i)} />

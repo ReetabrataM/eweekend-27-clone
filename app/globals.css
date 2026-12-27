@@ -94,7 +94,7 @@ body.is-loading { overflow: hidden; }
 .pos-1 { transform: translateX(-112%) scale(.8); filter: brightness(.75); }
 .pos0 { z-index: 2; }
 .pos1 { transform: translateX(112%) scale(.8); filter: brightness(.75); }
-.pos2 { transform: scale(.5); opacity: 0; pointer-events: none; }
+.pos2 { transform: translateX(174%) scale(.58); opacity: .52; pointer-events: auto; filter: brightness(.65); }
 .tilt { display: block; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out; }
 .flipper { display: block; position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform .9s cubic-bezier(.7,0,.2,1) .15s; }
 .face-up .flipper { transform: rotateY(0deg); }
