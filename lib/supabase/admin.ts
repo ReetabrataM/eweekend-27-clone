@@ -1,12 +1,16 @@
+import "server-only";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
-// Service-role client for scoring. Server-only. Falls back to publishable key if secret not set.
+// This client bypasses RLS and must only be used from trusted server code.
+// Fail closed: never silently fall back to the public/publishable key.
 export async function createAdminClient() {
-  const cookieStore = await cookies();
-  const key = process.env.SUPABASE_SECRET_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
-  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, key, {
-    cookies: { getAll() { return cookieStore.getAll(); }, setAll() {} },
-    auth: { persistSession: false },
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secret = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !secret) {
+    throw new Error("Server-side Supabase secret is not configured. Set SUPABASE_SECRET_KEY.");
+  }
+  return createSupabaseClient(url, secret, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { headers: { "X-Client-Info": "eweekend-server" } },
   });
 }

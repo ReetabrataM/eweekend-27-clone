@@ -38,6 +38,29 @@ export default function LoginForm() {
     }
   }
 
+  async function googleLogin() {
+    setBusy(true); setMsg("");
+    try {
+      const supabase = createClient();
+      const requestedNext = params.get("next") || "/dashboard";
+      const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/dashboard";
+      const callback = new URL("/auth/confirm", window.location.origin);
+      callback.searchParams.set("next", next);
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: callback.toString(),
+          queryParams: { prompt: "select_account" },
+        },
+      });
+      if (error) setMsg(error.message);
+    } catch {
+      setMsg("Could not start Google sign-in. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function forgot() {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) { setMsg("Type your email above first, then click “Forgot password?”."); return; }
@@ -51,6 +74,10 @@ export default function LoginForm() {
   return (
     <main className="soon"><div className="soon-panel">
       <Logo className="soon-logo" /><h1>Log in</h1>
+      <button className="seal seal-ghost" type="button" onClick={googleLogin} disabled={busy} style={{width:"100%",marginBottom:16}}>
+        <span className="seal-fill" /><span className="seal-label">{busy ? "Please wait…" : "Continue with Google"}</span>
+      </button>
+      <p className="muted" style={{textAlign:"center",marginBottom:14}}>or log in with email</p>
       <form className="auth-form" onSubmit={onSubmit} noValidate={false}>
         <label>Email<input name="email" type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@college.edu" /></label>
         <label>Password

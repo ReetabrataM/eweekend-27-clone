@@ -17,7 +17,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       <div className="btn-row"><Link className="seal" href="/dashboard"><span className="seal-fill"/><span className="seal-label">My dashboard</span></Link></div>
     </section></div></main>;
   }
-  const tabs = [["/admin","Overview"],["/admin/users","Users"],["/admin/questions","Questions"],["/admin/registrations","Registrations"]];
+  const tabs = [["/admin","Overview"],["/admin/users","Users"],["/admin/questions","Questions"],["/admin/registrations","Registrations"],["/admin/exams","Exams"],["/admin/proctoring","Proctoring"]];
   return <main className="page-shell"><div className="page-inner">
     <section className="panel"><p className="chip leader">{profile.role === "super_admin" ? "Super admin" : "Admin"}</p>
       <h1 style={{fontSize:"clamp(2rem,5vw,3rem)"}}>Admin dashboard</h1>

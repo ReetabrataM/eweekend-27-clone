@@ -29,7 +29,7 @@ Create .env.local in the project root. It is gitignored. Never commit it, never 
 Where to get them: Supabase Dashboard -> your project -> Settings -> API Keys (https://supabase.com/dashboard/project/YOUR_PROJECT_REF/settings/api-keys).
 
 - NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are safe in the browser. They are used by the browser client, the server client, and the session proxy.
-- SUPABASE_SECRET_KEY is server-only. It is used to score quizzes. Do not expose it to the client. If it is missing, the server falls back to the publishable key, so set the secret key in production.
+- SUPABASE_SECRET_KEY is server-only. It is required for secure quiz start/save/submit, scoring and proctor-event writes. The server fails closed if it is missing; it never falls back to the publishable key. Do not expose it to the client.
 
 .env.example contains the same three names as a template.
 
@@ -44,7 +44,7 @@ Login and link the CLI in a terminal:
 That applies every file in supabase/migrations/ in order:
 
 1. 20261226000000_create_todos.sql - early test table (dropped later, harmless)
-2. 20261227000000_eweekend_core.sql - profiles, teams, team_members, questions, quiz_attempts, RLS, student_questions view, auto-profile trigger
+2. 20261227000000_eweekend_core.sql - profiles, teams, team_members, questions, quiz_attempts, RLS, legacy student_questions view, auto-profile trigger (view removed by the secure-exams migration)
 3. 20261227010000_team_join_code.sql - team join_code + join_team_by_code()
 4. 20261227020000_team_size_rules.sql - per-event max team size
 5. 20261227030000_team_invites.sql - teammate invites (status pending/accepted), respond_to_invite()
@@ -53,6 +53,8 @@ That applies every file in supabase/migrations/ in order:
 8. 20261227060000_find_user_by_email.sql - find_user_by_email() for adding teammates
 9. 20261227070000_team_roster.sql - get_team_roster() names-only team view
 10. 20261227080000_join_block_existing_team.sql - join/accept blocked if already in a team for that event
+11. 20261227090000_secure_individual_exams.sql - individual exam configuration, server-controlled deadlines, browser proctor event log and hardened profile/attempt RLS
+12. 20261227130000_webcam_proctoring_events.sql - allowlisted metadata-only webcam event types
 
 If db push fails, paste the migration SQL into Dashboard -> SQL Editor and run it in the same order.
 
@@ -132,7 +134,10 @@ Then log out and back in, and open /admin (or Admin -> Users to change roles and
 - Adding a teammate by email creates a pending invite. They join (and count toward team size) only after accepting on their dashboard. Declining removes the invite.
 - Joining with a team code is instant, but blocked if you already have a team in that competition. Delete your team (leader) or leave it (member) first.
 - Team sizes: PitchGenix 1-4, Technokraft 2-4, Corporate Devs 2-4, Data Binge 1-3. Below the minimum the dashboard and event page show Registration incomplete and the prelim stays locked.
-- Prelim questions are read through the student_questions view (no correct answers exposed). Scoring runs in a server action with the secret key.
+- Prelim questions are fetched server-side only after team eligibility is verified; the old API-readable student_questions view is removed. Correct answers never reach the browser. Scoring and attempt writes run through server actions with the server-only secret key.
+- Each eligible student has one individual attempt per competition, independent of their teammates. Attempts have a server-controlled deadline, autosaved answers and automatic submission at expiry. The question set and answer key are snapshotted per attempt in a private table so later admin edits cannot change an active attempt's score.
+- Browser proctoring records tab visibility, window focus, fullscreen exits, blocked clipboard/context-menu actions, selected shortcuts and connectivity changes. Webcam proctoring requests camera permission before an exam, runs MediaPipe face detection locally in the browser, and logs only timestamps/event types for sustained face absence, multiple visible faces, camera interruption and camera start. No video, image, audio or webcam frame is recorded, uploaded or stored. Webcam events are imperfect review signals, not proof of cheating; provide an accommodation path for students who cannot use a camera.
+- Admin -> Exams configures duration, opening/closing times and publication. Admin -> Proctoring reviews browser and webcam event logs. Webcam face detection loads the MediaPipe Tasks Vision package and its model from public CDNs on first use; the model runs in-browser on the CPU.
 - Target: 30 live questions per event. Add them in Admin -> Questions (single add or bulk import; format is shown on that page).
 
 ## Troubleshooting auth
