@@ -7,4 +7,10 @@ export const photos = [
   { src: "/art/eweekend-corridor.jpg", alt: "Team gathering with the E-Weekend banner", caption: "On the move" },
   { src: "/art/eweekend-classroom.jpg", alt: "Participants and mentors at E-Weekend", caption: "Ideas in the room" },
   { src: "/art/eweekend-group.jpg", alt: "Large E-Weekend group photo", caption: "The community" },
+  { src: "/art/eweekend-discussion.jpg", alt: "Participants discussing ideas in a classroom", caption: "Ideas taking shape" },
+  { src: "/art/eweekend-data-team.jpg", alt: "Data Binge team presenting their work", caption: "Data Binge in action" },
+  { src: "/art/eweekend-presentation.jpg", alt: "Participant presenting a final conclusion", caption: "Present with purpose" },
+  { src: "/art/eweekend-audience.jpg", alt: "Audience attending an E-Weekend session", caption: "A room full of ideas" },
+  { src: "/art/eweekend-mentors.jpg", alt: "Participants and mentors standing together", caption: "People behind the ideas" },
+  { src: "/art/eweekend-signage.jpg", alt: "E-Weekend event banner outdoors", caption: "The event is everywhere" },
 ];
